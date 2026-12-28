@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant W as Worker
+    participant C as Court records
+    participant H as Core progress
+    participant UI as HostUI
+    W->>C: D2 extraction attempt 1 fails
+    C->>H: Publish scoped issue
+    H-->>UI: One active failure
+    W->>C: D2 attempt 2 succeeds
+    C->>H: Record retry outcome
+    H-->>UI: Failure moves to history
+    W->>C: Replay attempt 1
+    C-->>W: Existing receipt
+    UI->>C: Inspect coverage and history
+    C-->>UI: S3 partial, both attempts retained

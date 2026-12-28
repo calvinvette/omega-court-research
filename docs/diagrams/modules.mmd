@@ -1,0 +1,33 @@
+classDiagram
+    class SearchPlan {
+        workspace
+        jurisdiction
+        court
+        searchID
+    }
+    class SearchAttempt {
+        outcome
+        capturedAt
+    }
+    class CaseRecord {
+        jurisdiction
+        court
+        caseNumber
+    }
+    class DocumentVersion {
+        sourceRef
+        contentHash
+    }
+    class ProcessingAttempt {
+        attemptID
+        status
+    }
+    class Correction {
+        reviewer
+        reason
+    }
+    SearchPlan --> SearchAttempt : records attempts
+    SearchAttempt --> DocumentVersion : finds versions
+    CaseRecord --> DocumentVersion : retains versions
+    DocumentVersion --> ProcessingAttempt : has history
+    DocumentVersion --> Correction : has annotations
