@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant S as Search plan
+    participant A as Fixture adapter
+    participant E as Evidence store
+    participant V as Worklist
+    S->>E: Record S1, S2 and S3
+    S->>A: Run authorized queries
+    A->>E: S1 complete with D1 and D2
+    A->>E: S2 complete with zero hits
+    A->>E: S3 partial with D1
+    E->>E: Retain both D1 associations
+    V->>E: Request scoped coverage
+    E-->>V: Two distinct documents
+    E-->>V: Three searches, one partial

@@ -8,4 +8,6 @@ An independently delivered [Omega Platform](https://github.com/calvinvette/omega
 - [Build plan for capture, provenance and linked review](docs/superpowers/plans/2026-12-20-omega-court-research.md)
 - [Shared scenario](https://github.com/calvinvette/omega-platform/blob/main/docs/specs/spec-omega-platform/contracts.md#reference-scenario)
 
+[Code atlas](docs/CODE_ATLAS.md) · [Developer quickstart](docs/QUICKSTART-DEVELOPER.md) · [Progress](PROGRESS.md) · [Changelog](CHANGELOG.md)
+
 [MIT license](LICENSE)

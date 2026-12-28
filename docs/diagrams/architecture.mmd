@@ -1,0 +1,14 @@
+flowchart TB
+    Analyst([Analyst]) --> UI[HostUI case worklist]
+    UI --> Court[Court Research]
+    Court -->|Check access| Core[Core policy and registry]
+    Court --> Plan[Search plan]
+    Plan --> Adapter[Fictional court adapter]
+    Adapter -->|Outcome and associations| DB[(PostgreSQL)]
+    Adapter -->|Immutable captures| Store[(RustFS)]
+    Store --> Workers[Processing workers]
+    Workers --> DB
+    Workers -->|Attempt status| Hub[Core Hub]
+    Court -.->|Optional scoped reference| Peer[Message Analysis]
+    classDef focus fill:#d9f4ec,stroke:#107368,color:#102d32
+    class Court,Plan,Adapter,Workers focus

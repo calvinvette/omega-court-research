@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as Case view
+    participant C as Core
+    participant M as Message Analysis
+    A->>C: Discover compatible timeline action
+    alt Peer available and participant verified
+        A->>C: Request link for UTC range
+        C-->>A: Opaque reference
+        A->>M: Open timeline with reference
+        M->>C: Recheck caller, workspace and grants
+        C-->>M: Authorized mapping or denial
+        M-->>A: Open permitted view or show unavailable
+    else No permitted destination
+        A->>A: Keep local case review available
+    end
